@@ -1,0 +1,18 @@
+open folder cmd through address bar
+activate powershell
+then paste
+
+
+Get-ChildItem -File | Where-Object { $_.Extension -eq "" } | ForEach-Object {
+    $baseName = $_.Name
+    $newName = "$baseName.jpg"
+    $counter = 1
+    
+    # If the .jpg version already exists, keep adding a number until it's unique
+    while (Test-Path (Join-Path $_.DirectoryName $newName)) {
+        $newName = "$baseName-$counter.jpg"
+        $counter++
+    }
+    
+    Rename-Item -Path $_.FullName -NewName $newName
+}
